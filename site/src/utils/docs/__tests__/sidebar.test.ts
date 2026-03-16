@@ -404,6 +404,16 @@ describe('sidebar utilities', () => {
     });
   });
 
+  describe('real sidebar config content', () => {
+    it('should include the contributing guide in the How to section', async () => {
+      const { sidebar: realSidebar } = await import('../../../docs.config');
+      const guide = findGuideBySlug('how-to/contributing', realSidebar);
+
+      expect(guide).toEqual({ slug: 'how-to/contributing' });
+      expect(getSectionsForGuide('how-to/contributing', realSidebar)).toEqual(['How to']);
+    });
+  });
+
   describe('findFirstGuide with real sidebar config', () => {
     it('should return a guide for every valid framework', async () => {
       // Import the real sidebar config

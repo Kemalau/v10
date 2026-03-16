@@ -1,0 +1,111 @@
+---
+title: Contributing
+description: Set up the Video.js 10 workspace, follow the contribution workflow, and open a pull request
+---
+
+import Aside from '@/components/Aside.astro';
+import DocsLink from '@/components/docs/DocsLink.astro';
+
+This guide shows you how to contribute to Video.js 10 from your first clone through your first pull request.
+
+<Aside type="tip" title="Start with an issue">
+Before you write code, search the [issue tracker](https://github.com/videojs/v10/issues) for prior discussion. If an unclaimed issue matches your change, leave a comment so maintainers know you are working on it.
+</Aside>
+
+## Install the required tools
+
+You need these tools before you start:
+
+- Node.js 22.19 or newer
+- pnpm 10.17 or newer
+- Git
+- Volta or NVM for Node version management
+
+## Fork and clone the repository
+
+Fork [`videojs/v10`](https://github.com/videojs/v10), then clone your fork and add the upstream remote:
+
+```bash
+git clone https://github.com/{your-github-username}/v10.git
+cd v10
+git remote add upstream git@github.com:videojs/v10.git
+git fetch upstream
+git branch --set-upstream-to=upstream/main main
+```
+
+When you want the latest changes from the main branch, run:
+
+```bash
+git fetch upstream
+git checkout main
+git pull upstream main
+```
+
+## Install dependencies
+
+From the repository root, install the workspace dependencies:
+
+```bash
+pnpm install
+```
+
+This step also creates AI tooling aliases such as `AGENTS.md`. If symlink creation fails on Windows, the install still completes and the canonical files continue to work.
+
+## Build packages and run checks
+
+Build the workspace packages before you start editing code:
+
+```bash
+pnpm build:packages
+```
+
+Use these commands while you work:
+
+```bash
+pnpm typecheck
+pnpm test
+pnpm lint
+```
+
+If you only need the documentation site locally, run:
+
+```bash
+pnpm dev:site
+```
+
+## Create a branch
+
+Create a focused branch from the latest `upstream/main`:
+
+```bash
+git checkout -b your-branch-name upstream/main
+```
+
+Use one branch per change, and keep the scope small enough to review easily.
+
+## Match the repository workflow
+
+Follow these repository expectations while you work:
+
+- Use PNPM, not another package manager
+- Add or update tests for changed behavior
+- Run typecheck, tests, and lint before you open a pull request
+- Keep each commit focused on one change
+- Use a semantic commit message that satisfies commitlint
+
+If you add new conventions for AI tooling, update [`CLAUDE.md`](https://github.com/videojs/v10/blob/main/CLAUDE.md) or the relevant skill documentation in `.claude/skills/`.
+
+## Open your pull request
+
+When your branch is ready:
+
+1. Push your branch to your fork.
+2. Open a pull request against `videojs/v10`.
+3. Explain what changed and why.
+4. Include any relevant issue references, screenshots, or reproduction details.
+
+By submitting a pull request, you agree that your contribution is provided under the Apache 2.0 License.
+
+## Get help
+
+If you are unsure where to start, review <DocsLink slug="how-to/write-guides">Write guides for Video.js</DocsLink> for documentation conventions, or ask in the relevant GitHub issue before you invest time in a larger change.
